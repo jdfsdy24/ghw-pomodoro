@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pomodoro</title>
+    <meta name="description" content="A 25-minute work timer with a 5-minute short break and a count of completed pomodoros.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f4efe4'/%3E%3Ccircle cx='16' cy='17' r='9' fill='%23c4472f'/%3E%3Cpath d='M16 8.2c1.1 2 3.2 2.4 3.2 2.4-1.5.4-2.3 1.5-2.5 2.5' fill='none' stroke='%231f6b5a' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body data-mode="work">
+    <div class="wash wash-work" aria-hidden="true"></div>
+    <div class="wash wash-break" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <main class="app">
+      <noscript class="noscript">This timer needs JavaScript. Enable it, then reload the page.</noscript>
+      <header class="intro">
+        <p class="kicker">Desk timer</p>
+        <h1>Pomodoro</h1>
+        <p class="lede">Work for 25 minutes. After each finished interval, take a 5-minute break.</p>
+      </header>
+
+      <section class="stage" aria-labelledby="mode-label">
+        <div class="dial">
+          <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="ring-track" cx="100" cy="100" r="86"></circle>
+            <circle class="ring-value" id="ring" cx="100" cy="100" r="86"></circle>
+            <g class="ticks">
+              <line x1="100.00" y1="32.00" x2="100.00" y2="22.00"></line>
+              <line x1="136.00" y1="37.65" x2="139.00" y2="32.45"></line>
+              <line x1="162.35" y1="64.00" x2="167.55" y2="61.00"></line>
+              <line x1="168.00" y1="100.00" x2="178.00" y2="100.00"></line>
+              <line x1="162.35" y1="136.00" x2="167.55" y2="139.00"></line>
+              <line x1="136.00" y1="162.35" x2="139.00" y2="167.55"></line>
+              <line x1="100.00" y1="168.00" x2="100.00" y2="178.00"></line>
+              <line x1="64.00" y1="162.35" x2="61.00" y2="167.55"></line>
+              <line x1="37.65" y1="136.00" x2="32.45" y2="139.00"></line>
+              <line x1="32.00" y1="100.00" x2="22.00" y2="100.00"></line>
+              <line x1="37.65" y1="64.00" x2="32.45" y2="61.00"></line>
+              <line x1="64.00" y1="37.65" x2="61.00" y2="32.45"></line>
+            </g>
+          </svg>
+          <div class="face">
+            <p class="time" id="time" role="timer" aria-label="25 minutes 0 seconds remaining">25:00</p>
+            <p class="mode" id="mode-label">Work</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="session">
+        <p class="count-kicker" id="count-label">Completed this session</p>
+        <p class="count" id="count" aria-labelledby="count-label">0</p>
+        <p class="count-note" id="count-note">pomodoros</p>
+        <p class="status" id="status" role="status">Ready. Press start for 25 minutes of work.</p>
+        <div class="controls" data-running="false">
+          <button type="button" id="start">Start</button>
+          <button type="button" id="pause" disabled>Pause</button>
+          <button type="button" id="reset">Reset</button>
+        </div>
+      </aside>
+    </main>
+    <script src="timer.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
