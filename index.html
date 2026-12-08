@@ -49,13 +49,13 @@
 
       <aside class="session">
         <p class="count-kicker" id="count-label">Completed this session</p>
-        <p class="count" id="count" aria-labelledby="count-label">0</p>
+        <p class="count" id="count" aria-labelledby="count-label count count-note">0</p>
         <p class="count-note" id="count-note">pomodoros</p>
         <p class="status" id="status" role="status">Ready. Press start for 25 minutes of work.</p>
-        <div class="controls" data-running="false">
-          <button type="button" id="start">Start</button>
-          <button type="button" id="pause" disabled>Pause</button>
-          <button type="button" id="reset">Reset</button>
+        <div class="controls" role="group" aria-label="Timer controls" data-running="false">
+          <button type="button" id="start" aria-keyshortcuts="Space">Start</button>
+          <button type="button" id="pause" aria-keyshortcuts="Space" disabled>Pause</button>
+          <button type="button" id="reset" aria-keyshortcuts="R">Reset</button>
         </div>
       </aside>
     </main>
