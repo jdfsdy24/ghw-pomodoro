@@ -109,6 +109,7 @@ body[data-mode="break"] .wash-break {
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
   grid-template-columns: minmax(300px, 460px) minmax(230px, 280px);
   grid-template-areas:
@@ -301,6 +302,13 @@ button {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.08s ease;
 }
 
 #start {
@@ -328,28 +336,47 @@ button {
   border-color: transparent;
 }
 
-#start:hover:not(:disabled),
-.controls[data-running="true"] #pause:hover:not(:disabled) {
+@media (hover: hover) and (pointer: fine) {
+  #start:hover:not(:disabled),
+  .controls[data-running="true"] #pause:hover:not(:disabled) {
+    background: var(--accent-deep);
+  }
+
+  #pause:hover:not(:disabled),
+  #reset:hover:not(:disabled),
+  .controls[data-running="true"] #start:hover:not(:disabled) {
+    background: rgba(36, 25, 18, 0.06);
+  }
+}
+
+#start:active:not(:disabled),
+.controls[data-running="true"] #pause:active:not(:disabled) {
   background: var(--accent-deep);
 }
 
-#pause:hover:not(:disabled),
-#reset:hover:not(:disabled),
-.controls[data-running="true"] #start:hover:not(:disabled) {
-  background: rgba(36, 25, 18, 0.05);
+#pause:active:not(:disabled),
+#reset:active:not(:disabled),
+.controls[data-running="true"] #start:active:not(:disabled) {
+  background: rgba(36, 25, 18, 0.1);
 }
 
 button:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: translateY(1px) scale(0.98);
 }
 
 button:focus {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+button:focus:not(:focus-visible) {
   outline: none;
 }
 
-button:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
+@media (forced-colors: active) {
+  button:focus-visible {
+    outline: 3px solid CanvasText;
+  }
 }
 
 button:disabled {
@@ -370,21 +397,35 @@ button:disabled {
 
 @media (max-width: 860px) {
   .app {
-    grid-template-columns: minmax(0, 460px);
+    /* A fractional column keeps the dial sized to the screen. */
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "intro"
       "dial"
       "session";
     justify-items: center;
     row-gap: 28px;
-    padding: 36px 20px 48px;
+    padding:
+      max(36px, env(safe-area-inset-top, 0px))
+      max(20px, env(safe-area-inset-right, 0px))
+      max(48px, env(safe-area-inset-bottom, 0px))
+      max(20px, env(safe-area-inset-left, 0px));
   }
 
   .intro,
   .session,
   .stage {
     align-self: center;
+    width: min(100%, 460px);
     text-align: center;
+  }
+
+  .stage {
+    width: min(100%, 420px);
+  }
+
+  .dial {
+    width: 100%;
   }
 
   .session {
@@ -396,6 +437,29 @@ button:disabled {
   .status {
     margin-left: auto;
     margin-right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .app {
+    row-gap: 20px;
+    padding:
+      max(24px, env(safe-area-inset-top, 0px))
+      max(16px, env(safe-area-inset-right, 0px))
+      max(32px, env(safe-area-inset-bottom, 0px))
+      max(16px, env(safe-area-inset-left, 0px));
+  }
+
+  h1 {
+    font-size: clamp(44px, 13vw, 56px);
+  }
+
+  .time {
+    font-size: clamp(56px, 18vw, 72px);
+  }
+
+  .count {
+    font-size: 72px;
   }
 }
 

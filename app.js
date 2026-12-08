@@ -152,6 +152,58 @@
     stopLoop();
   });
 
+  function isTypingTarget(target) {
+    if (!target || !target.tagName) {
+      return false;
+    }
+    var tag = target.tagName;
+    return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target.isContentEditable;
+  }
+
+  function toggleFromKeyboard() {
+    banner = "";
+    if (timer.snapshot().running) {
+      timer.pause(Date.now());
+      stopLoop();
+    } else {
+      timer.start(Date.now());
+      startLoop();
+    }
+    render();
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (event.defaultPrevented || event.repeat || event.isComposing) {
+      return;
+    }
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+      return;
+    }
+    if (isTypingTarget(event.target)) {
+      return;
+    }
+
+    var key = event.key;
+    if (key === " " || key === "Spacebar" || event.code === "Space") {
+      var focused = event.target;
+      if (focused && focused.tagName === "BUTTON") {
+        if (focused.id === "reset" || !focused.disabled) {
+          return;
+        }
+      }
+      event.preventDefault();
+      toggleFromKeyboard();
+      return;
+    }
+
+    if (key === "r" || key === "R") {
+      banner = "";
+      timer.reset();
+      render();
+      stopLoop();
+    }
+  });
+
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") {
       var snap = timer.tick(Date.now());
